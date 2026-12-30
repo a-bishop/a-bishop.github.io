@@ -64,6 +64,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Reserve the scrollbar's space even on short pages, so the centered layout
+     doesn't jump sideways when moving between short and long pages. */
+  scrollbar-gutter: stable;
 }
 
 body {
