@@ -20,6 +20,8 @@ While writing integration tests in Mocha for the payment platform at Change.org,
 The idea was to wrap the test in a function that takes in the number of attempts desired, and returns a test handler with a function argument that, when called, calculates an adjusted timeout based on the attempt count and a multiplication factor (which can be configured). This function is aware of the attempt count on each test run because it has been bound via closure in the handler.
 
 ```js title="test_utils.js"
+const debug = require('debug')('test');
+
 // the test wrapper
 function withAttempts(totalAttempts, testFunc) {
   return async function() {
@@ -67,12 +69,23 @@ function getWeightedValue(value, { attemptCount = 1, incrementFactor = 0.5 }) {
     ? value + value * attemptCount * incrementFactor
     : value;
 }
+
+module.exports = { withAttempts };
 ```
 
 And here's how the wrapper would be used in the context of a test:
 
 ```js title="my_integration.test.js"
+const { expect } = require('chai');
+const { withAttempts } = require('./test_utils');
+
+// fetchSomethingTimeConsuming and getValueInDatabase
+// are placeholders for your own code
+
 describe('My Integration', function() {
+    // allow for the longest weightedSleep, since mocha's default is 2 seconds
+    this.timeout(20000);
+
     context('when I make a network request with side effects', () => {
         it('the correct value is eventually recorded in my database', 
             withAttempts(3, async ({ weightedSleep }) => {
@@ -84,11 +97,11 @@ describe('My Integration', function() {
                 // assert on the value of something that happened as a side effect
                 // of the network call. If this assertion fails,
                 // the test will retry with a new weightedSleep function
-                expect(await getValueInDatabase()).to.equal({foo: 'bar'})
+                expect(await getValueInDatabase()).to.deep.equal({foo: 'bar'})
             })
         )
     });
-}
+});
 ```
 
 The nice thing about this pattern is that we can start by writing tests with many retries and low timeouts, and analyze the runs to determine at what timeout threshold the tests become stable.
