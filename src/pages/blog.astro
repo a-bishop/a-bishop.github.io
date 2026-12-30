@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import PostList from "../components/PostList.astro";
+import { getPosts } from "../lib/posts";
+
+// Every post, newest first. Posts themselves live at the site root.
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="Blog posts by Andrew Bishop.">
+  <h1 class="visually-hidden">Blog</h1>
+  <PostList posts={posts} />
+  <p class="list-footer"><a href="/tags/">View all tags</a></p>
+</Base>
