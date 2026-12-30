@@ -12,8 +12,6 @@ export default defineConfig({
   compressHTML: false,
   // The blog is the homepage now; keep old /blog links working.
   redirects: { "/blog": "/" },
-  // Only links marked data-astro-prefetch (the main nav) are fetched early.
-  prefetch: true,
   markdown: {
     shikiConfig: {
       // The "-default" variants meet WCAG AA contrast; the classic ones don't.
@@ -22,4 +20,6 @@ export default defineConfig({
       transformers: [codeTitle()],
     },
   },
+  // Only links marked data-astro-prefetch (the main nav) are fetched early.
+  prefetch: true,
 });
