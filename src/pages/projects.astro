@@ -9,6 +9,8 @@ import { projects } from "../data/projects";
   <p>Small things I've built to learn new tools.</p>
 
   <ul class="project-grid">
-    {projects.map((project) => <li><ProjectCard project={project} /></li>)}
+    {projects.map((project, i) => (
+      <li class:list={{ "project-featured": project.featured }}><ProjectCard project={project} eager={i === 0} /></li>
+    ))}
   </ul>
 </Base>

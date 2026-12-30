@@ -1,25 +1,40 @@
 ---
+import { Image } from "astro:assets";
 import type { Project } from "../data/projects";
 
 interface Props {
   project: Project;
+  /** Load the screenshot right away, for cards visible without scrolling. */
+  eager?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, eager = false } = Astro.props;
 const primary = project.demo ?? project.repo;
 ---
 
-<article class="project-card">
-  <div class="project-head">
-    <h2><a href={primary}>{project.title}</a></h2>
-    {project.inProgress && <span class="project-status">In progress</span>}
-  </div>
-  <p>{project.description}</p>
-  <ul class="project-tech" aria-label="Built with">
-    {project.tech.map((t) => <li>{t}</li>)}
-  </ul>
-  <div class="project-links">
-    {project.demo && <a href={project.demo}>Live demo<span class="visually-hidden"> of {project.title}</span></a>}
-    <a href={project.repo}>Source on GitHub<span class="visually-hidden"> for {project.title}</span></a>
+<article class:list={["project-card", { "is-featured": project.featured }]}>
+  {project.image && (
+    <Image
+      class="project-image"
+      src={project.image.src}
+      alt={project.image.alt}
+      widths={[360, 720, 1120]}
+      sizes={project.featured ? "(min-width: 48em) 340px, (min-width: 40em) 46vw, 92vw" : "(min-width: 48em) 324px, (min-width: 40em) 45vw, 92vw"}
+      loading={eager ? "eager" : "lazy"}
+    />
+  )}
+  <div class="project-body">
+    <div class="project-head">
+      <h2><a href={primary}>{project.title}</a></h2>
+      {project.inProgress && <span class="project-status">In progress</span>}
+    </div>
+    <p>{project.description}</p>
+    <ul class="project-tech" aria-label="Built with">
+      {project.tech.map((t) => <li>{t}</li>)}
+    </ul>
+    <div class="project-links">
+      {project.demo && <a href={project.demo}>Live demo<span class="visually-hidden"> of {project.title}</span></a>}
+      <a href={project.repo}>Source on GitHub<span class="visually-hidden"> for {project.title}</span></a>
+    </div>
   </div>
 </article>
