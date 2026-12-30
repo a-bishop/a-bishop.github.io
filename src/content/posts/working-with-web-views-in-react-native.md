@@ -125,9 +125,9 @@ const WebViewComponent = () => {
 };
 ```
 
-One of the most powerful features of WebViews is the ability to inject JavaScript to do things like remove page elements, disable buttons, and attach event handlers to the JavaScript code within the page. For this functionality there are two props that the WebView can take, `injectJavascript` and `injectedJavascript`.
+One of the most powerful features of WebViews is the ability to inject JavaScript to do things like remove page elements, disable buttons, and attach event handlers to the JavaScript code within the page. For this functionality there are two props that the WebView can take, `injectJavaScript` and `injectedJavaScript`.
 
-`injectedJavascript` only gets evaluated once on load of the WebView, so for most use-cases you'll probably want to use the `injectJavascript` function, which injects the script programmatically every time the `ref` changes. Used in conjuction with the `onMessage` and `postMessage` APIs, it's possible to create two-way communication channels between the React Native code and the WebView. In the example below, the component communicates to React Native when it detects that a user has submitted a form element on the page.
+`injectedJavaScript` only gets evaluated once on load of the WebView, so for most use-cases you'll probably want to use the `injectJavaScript` function, which injects the script programmatically every time the `ref` changes. Used in conjuction with the `onMessage` and `postMessage` APIs, it's possible to create two-way communication channels between the React Native code and the WebView. In the example below, the component communicates to React Native when it detects that a user has submitted a form element on the page.
 
 ```jsx
 import { useRef, useState, useEffect } from 'react';
