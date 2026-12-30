@@ -11,11 +11,17 @@
 </button>
 
 <script>
-  const button = document.querySelector<HTMLButtonElement>(".theme-toggle");
+  // The page changes without a full reload (see ClientRouter in Base.astro), so
+  // listen on the document and carry the theme over to each new page.
   const root = document.documentElement;
-  const sync = () => button?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
-  sync();
-  button?.addEventListener("click", () => {
+  const sync = () =>
+    document.querySelector(".theme-toggle")?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+  document.addEventListener("astro:page-load", sync);
+  document.addEventListener("astro:before-swap", (event) => {
+    event.newDocument.documentElement.dataset.theme = root.dataset.theme;
+  });
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest(".theme-toggle")) return;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     try {
