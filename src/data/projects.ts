@@ -26,8 +26,9 @@ export const projects: Project[] = [
   {
     title: "Lyric Lang",
     description:
-      "An API that turns song lyrics into language lessons. It pulls out vocabulary, slang, grammar patterns and cultural notes, then builds a study plan with exercises and spaced review.",
+      "A web app that turns song lyrics into language lessons. It pulls out vocabulary, slang, grammar patterns and cultural notes, then builds a study plan with exercises and spaced review.",
     tech: ["Cloudflare Workers", "Hono", "D1", "AI SDK"],
+    demo: "https://lyric-lang.andrew-bishop53.workers.dev",
     repo: "https://github.com/a-bishop/lyric-lang",
     inProgress: true,
     image: {
