@@ -20,7 +20,7 @@ const { Content } = await render(post);
 const { title, description, date, tags, note } = post.data;
 ---
 
-<Base title={title} description={description} type="article" publishedTime={date.toISOString()} section="/">
+<Base title={title} description={description} type="article" publishedTime={date.toISOString()} section="/blog/">
   <article>
     <header class="article-header">
       <h1>{title}</h1>
@@ -34,7 +34,7 @@ const { title, description, date, tags, note } = post.data;
     </div>
 
     <footer class="article-footer">
-      <a href="/">← All posts</a>
+      <a href="/blog/">← All posts</a>
     </footer>
   </article>
 </Base>

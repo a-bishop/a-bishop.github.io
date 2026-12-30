@@ -10,8 +10,8 @@ export default defineConfig({
   build: { format: "directory" },
   // Keep whitespace between text and inline tags (e.g. "at <a>Treez</a>").
   compressHTML: false,
-  // The blog is the homepage now; keep old /blog links working.
-  redirects: { "/blog": "/" },
+  // Projects are at the main address now; keep old /projects links working.
+  redirects: { "/projects": "/" },
   markdown: {
     shikiConfig: {
       // The "-default" variants meet WCAG AA contrast; the classic ones don't.
@@ -20,4 +20,6 @@ export default defineConfig({
       transformers: [codeTitle()],
     },
   },
+  // Only links marked data-astro-prefetch (the main nav) are fetched early.
+  prefetch: true,
 });

@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE } from "../lib/site";
+import { JOB_TITLE, SITE } from "../lib/site";
 import { fontFaceCss, preloadFonts } from "../lib/fonts";
 
 interface Props {
@@ -12,13 +12,13 @@ interface Props {
   publishedTime?: string;
   /** Keep this page out of search results (e.g. the 404 page). */
   noindex?: boolean;
-  /** Nav link to highlight when the URL alone doesn't say (e.g. "/" on post pages). */
+  /** Nav link to highlight when the URL alone doesn't say (e.g. "/blog/" on post pages). */
   section?: string;
 }
 
 const { title, description = SITE.description, type = "website", publishedTime, noindex = false, section } =
   Astro.props;
-const pageTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} – Software Developer`;
+const pageTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} – ${JOB_TITLE}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL("/og.png", Astro.site).href;
 ---
@@ -43,7 +43,7 @@ const ogImage = new URL("/og.png", Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={`${SITE.title}, software developer`} />
+    <meta property="og:image:alt" content={`${SITE.title}, ${JOB_TITLE.toLowerCase()}`} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
 

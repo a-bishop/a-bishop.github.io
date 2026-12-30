@@ -1,14 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
-import PostList from "../components/PostList.astro";
-import { getPosts } from "../lib/posts";
-
-// The homepage is the blog: every post, newest first.
-const posts = await getPosts();
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
 ---
 
+{/* The main address opens on projects. The blog is at /blog/. */}
 <Base>
-  <h1 class="visually-hidden">Blog</h1>
-  <PostList posts={posts} />
-  <p class="list-footer"><a href="/tags/">View all tags</a></p>
+  <h1 class="visually-hidden">Projects</h1>
+  <p>Small things I've built to learn new tools.</p>
+
+  <ul class="project-grid">
+    {projects.map((project, i) => (
+      <li class:list={{ "project-featured": project.featured }}><ProjectCard project={project} eager={i === 0} /></li>
+    ))}
+  </ul>
 </Base>
