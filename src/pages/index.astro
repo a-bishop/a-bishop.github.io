@@ -1,35 +1,15 @@
 ---
 import Base from "../layouts/Base.astro";
-import PostList from "../components/PostList.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { featuredProjects } from "../data/projects";
-import { getPosts } from "../lib/posts";
-import { JOB_TITLE } from "../lib/site";
-
-// A short intro and featured projects, then the blog: every post, newest first.
-const posts = await getPosts();
+import { projects } from "../data/projects";
 ---
 
+{/* The main address opens on projects. The blog is at /blog/. */}
 <Base>
-  <h1>Hi, I'm Andrew.</h1>
-  <p>
-    I'm a {JOB_TITLE.toLowerCase()} from the west coast of Canada, currently a Tech Lead at
-    <a href="https://www.treez.io/">Treez</a>, a retail platform for dispensaries. I write about things
-    I'm working on or learning, and build small side projects to try out new technologies.
-    <a href="/about/">More about me</a>
-  </p>
+  <h1 class="visually-hidden">Projects</h1>
+  <p>Small things I've built to learn new tools.</p>
 
-  <section class="home-section" aria-labelledby="featured-projects">
-    <h2 id="featured-projects">Featured projects</h2>
-    <ul class="project-grid">
-      {featuredProjects.map((project) => <li><ProjectCard project={project} compact /></li>)}
-    </ul>
-    <a href="/projects/">See all projects</a>
-  </section>
-
-  <section class="home-section" aria-labelledby="blog">
-    <h2 id="blog">Blog</h2>
-    <PostList posts={posts} />
-    <p class="list-footer"><a href="/tags/">View all tags</a></p>
-  </section>
+  <ul class="project-grid">
+    {projects.map((project) => <li><ProjectCard project={project} /></li>)}
+  </ul>
 </Base>

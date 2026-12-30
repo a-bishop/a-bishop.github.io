@@ -8,7 +8,7 @@ export async function GET({ site }: APIContext) {
 
   const urls: { path: string; lastmod?: string }[] = [
     { path: "/" },
-    { path: "/projects/" },
+    { path: "/blog/" },
     { path: "/about/" },
     { path: "/tags/" },
     ...posts.map((p) => ({ path: `/${p.id}/`, lastmod: isoDate(p.data.date) })),

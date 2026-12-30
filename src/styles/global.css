@@ -327,15 +327,7 @@ main {
   color: var(--accent);
 }
 
-/* ---------- Home ---------- */
-.home-section {
-  margin-top: 2.5rem;
-}
-
-.home-section > h2 {
-  margin: 0 0 1rem;
-}
-
+/* ---------- Blog list ---------- */
 .list-footer {
   margin: 2.5rem 0 0;
 }
@@ -617,7 +609,7 @@ main {
   margin: 0 0 0.5rem;
 }
 
-.project-title {
+.project-card h2 {
   margin: 0;
   font-size: 1.15rem;
 }
@@ -632,22 +624,18 @@ main {
   white-space: nowrap;
 }
 
-.project-title a {
+.project-card h2 a {
   color: var(--heading);
   text-decoration: none;
 }
 
-.project-title a:hover {
+.project-card h2 a:hover {
   color: var(--accent);
 }
 
 .project-card p {
   margin: 0 0 1rem;
   font-size: 0.95rem;
-}
-
-.project-card p:last-child {
-  margin-bottom: 0;
 }
 
 .project-tech {

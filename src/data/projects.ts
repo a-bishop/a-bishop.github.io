@@ -68,12 +68,3 @@ export const projects: Project[] = [
     repo: "https://github.com/a-bishop/podblast",
   },
 ];
-
-/** Titles of the projects shown on the homepage, in this order. */
-const FEATURED = ["Lyric Lang", "Circle of Fifths"];
-
-export const featuredProjects = FEATURED.map((title) => {
-  const project = projects.find((p) => p.title === title);
-  if (!project) throw new Error(`Featured project "${title}" is not in the projects list.`);
-  return project;
-});
