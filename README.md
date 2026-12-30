@@ -53,6 +53,11 @@ Edit `src/data/projects.ts`. Cards appear in the order listed. Leave out
 `demo` for projects with no live version, and set `inProgress: true` to show an
 "In progress" label.
 
+To add a screenshot, save a 4:3 image about 1120px wide in
+`src/assets/projects/`, import it in `projects.ts` and set `image` with alt
+text. The build makes the smaller sizes. Set `featured: true` for a full-width
+card, and keep featured projects at the top of the list.
+
 ## Deploy
 
 Pushing to `main` type-checks, builds and deploys to GitHub Pages via

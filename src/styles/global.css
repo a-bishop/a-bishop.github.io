@@ -587,13 +587,17 @@ main {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .project-featured {
+    grid-column: 1 / -1;
+  }
 }
 
 .project-card {
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.25rem;
+  overflow: hidden;
   border: 1px solid var(--divide);
   border-radius: 10px;
   background: var(--bg);
@@ -602,6 +606,46 @@ main {
 
 .project-card:hover {
   border-color: var(--accent);
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--divide);
+}
+
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+/* Featured cards: screenshot beside the text once there's room. */
+@media (min-width: 40em) {
+  .project-card.is-featured {
+    flex-direction: row;
+    align-items: stretch;
+    background: var(--surface);
+  }
+
+  .is-featured .project-image {
+    flex: none;
+    width: 50%;
+    /* Fill the card's height when the text is taller than the screenshot.
+       White in both themes, to match the screenshots' own background. */
+    height: auto;
+    object-fit: contain;
+    background: #fff;
+    border-bottom: 0;
+  }
+
+  .project-card.is-featured h2 {
+    font-size: 1.4rem;
+  }
 }
 
 .project-head {
