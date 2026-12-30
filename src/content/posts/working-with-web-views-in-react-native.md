@@ -38,6 +38,7 @@ Once we have the WebView component set up, maybe we want to show users a placeho
 ```jsx
 import { useState } from "react";
 import { ActivityIndicator, View } from "react-native";
+import { WebView } from "react-native-webview";
 
 const WebViewComponent = () => {
   const [progress, setProgress] = useState(0.0);
@@ -49,13 +50,13 @@ const WebViewComponent = () => {
         onLoadProgress={event => {
           setProgress(event.nativeEvent.progress);
         }}
-    />;
+    />
     {
         progress < 0.99 ? (
         <View style={{ justifyContent: "center", alignItems: "center" }}>
             <ActivityIndicator size="large" color="khaki" />
         </View>
-        ) : null;
+        ) : null
     }
     </>
   )
@@ -66,7 +67,7 @@ Another useful prop when working with WebViews is `onNavigationStateChange`. Wit
 
 ```jsx
 import { Button } from 'react-native-elements';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { View, Dimensions } from 'react-native';
 import { WebView } from 'react-native-webview';
 

@@ -24,13 +24,12 @@ We can see that user 101 is a member of 'board' and 'staff', user 102 is a membe
 Now let's say we have a request from an analyst to retrieve the number of users by membership, but only counting users once by their priority membership ('board' > 'staff' > 'general'). In MySQL, we can achieve this by using [the `field()` function](https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_field) and a subquery. The `field()` function will return the index position of a value (the first argument to the function) in a list of values (the following arguments to the function).
 
 ```sql
-SELECT userId, membership AS priorityMembership FROM user_membership
+SELECT DISTINCT userId, membership AS priorityMembership FROM user_membership
 WHERE field(membership, "board", "staff", "general") = (
   SELECT min(field(membership, "board", "staff", "general"))
   FROM user_membership t
   WHERE t.userId = user_membership.userId
-)
-GROUP BY userId;
+);
 ```
 
 However, there is a better way to achieve this same calculation which doesn't rely on a subquery. The [`elt()` function](https://dev.mysql.com/doc/refman/8.0/en/string-functions.html#function_elt) allows us to convert the index value back to the corresponding string at the index number specified in the list of arguments.
@@ -39,7 +38,7 @@ However, there is a better way to achieve this same calculation which doesn't re
 SELECT
     userId,
     elt(min(field(membership, "board", "staff", "general")), "board", "staff", "general") AS priorityMembership,
-    min(field(membership, "board", "staff", "general")) AS rank
+    min(field(membership, "board", "staff", "general")) AS `rank`
 FROM user_membership
 GROUP BY userId;
 ```
@@ -61,7 +60,7 @@ FROM
       elt(min(field(membership, "board", "staff", "general")), "board", "staff", "general") AS priorityMembership,
       min(field(membership, "board", "staff", "general")) AS priorityMembershipInteger
   FROM user_membership
-  GROUP BY userId)
+  GROUP BY userId) AS priority_memberships
 GROUP BY priorityMembership;
 ```
 
