@@ -41,14 +41,16 @@ draft: true
   `blog`, `404`, or after the demo paths below. The build fails with a message
   if one is.
 
-The homepage and tag pages list posts without dates; each post page shows its
+The homepage shows a short intro and featured projects above the posts. It and
+the tag pages list posts without dates; each post page shows its
 date. To show dates in lists again, pass `showDates` to `PostList`.
 
 ## Projects
 
 Edit `src/data/projects.ts`. Cards appear in the order listed. Leave out
 `demo` for projects with no live version, and set `inProgress: true` to show an
-"In progress" label.
+"In progress" label. The homepage shows the projects named in `FEATURED` at the
+bottom of that file.
 
 ## Deploy
 

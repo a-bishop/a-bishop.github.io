@@ -1,6 +1,9 @@
+/** Used in page titles, descriptions and copy. public/og.png is a static image: update it to match. */
+export const JOB_TITLE = "Software Engineer";
+
 export const SITE = {
   title: "Andrew Bishop",
-  description: "Software developer Andrew Bishop's blog and side projects.",
+  description: `Blog and side projects by ${JOB_TITLE.toLowerCase()} Andrew Bishop.`,
   author: "Andrew Bishop",
   github: "https://github.com/a-bishop",
   linkedin: "https://www.linkedin.com/in/andrew-n-bishop/",
