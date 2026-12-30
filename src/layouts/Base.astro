@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -24,7 +25,7 @@ const ogImage = new URL("/og.png", Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,6 +47,11 @@ const ogImage = new URL("/og.png", Astro.site).href;
     <meta property="og:image:alt" content={`${SITE.title}, ${JOB_TITLE.toLowerCase()}`} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
+
+    {/* Links swap in the next page once all of it has arrived, instead of loading a new
+        document. Some browsers (iPhone especially) showed parts of the page or the
+        fallback font for a moment on each load. */}
+    <ClientRouter fallback="swap" />
 
     <script is:inline>
       // Set the theme before first paint so there's no flash.

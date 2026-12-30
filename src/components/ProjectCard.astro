@@ -10,6 +10,8 @@ interface Props {
 
 const { project, eager = false } = Astro.props;
 const primary = project.demo ?? project.repo;
+// Demos are separate apps, some on this domain: always open them with a full page load.
+const reload = { "data-astro-reload": true };
 ---
 
 <article class:list={["project-card", { "is-featured": project.featured }]}>
@@ -25,7 +27,7 @@ const primary = project.demo ?? project.repo;
   )}
   <div class="project-body">
     <div class="project-head">
-      <h2><a href={primary}>{project.title}</a></h2>
+      <h2><a href={primary} {...reload}>{project.title}</a></h2>
       {project.inProgress && <span class="project-status">In progress</span>}
     </div>
     <p>{project.description}</p>
@@ -33,7 +35,7 @@ const primary = project.demo ?? project.repo;
       {project.tech.map((t) => <li>{t}</li>)}
     </ul>
     <div class="project-links">
-      {project.demo && <a href={project.demo}>Live demo<span class="visually-hidden"> of {project.title}</span></a>}
+      {project.demo && <a href={project.demo} {...reload}>Live demo<span class="visually-hidden"> of {project.title}</span></a>}
       <a href={project.repo}>Source on GitHub<span class="visually-hidden"> for {project.title}</span></a>
     </div>
   </div>

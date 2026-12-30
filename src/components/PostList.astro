@@ -15,7 +15,7 @@ const { posts, showDates = false } = Astro.props;
   {
     posts.map((post) => (
       <li class="post-item">
-        <a class="post-link" href={`/${post.id}/`}>
+        <a class="post-link" href={`/${post.id}/`} data-astro-prefetch="viewport">
           {post.data.title}
         </a>
         <PostMeta tags={post.data.tags} date={showDates ? post.data.date : undefined} />

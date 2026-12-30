@@ -20,6 +20,6 @@ export default defineConfig({
       transformers: [codeTitle()],
     },
   },
-  // Only links marked data-astro-prefetch (the main nav) are fetched early.
-  prefetch: true,
+  // Only links marked data-astro-prefetch (main nav and post lists) are fetched early.
+  prefetch: { prefetchAll: false },
 });
