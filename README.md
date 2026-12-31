@@ -58,6 +58,14 @@ To add a screenshot, save a 4:3 image about 1120px wide in
 text. The build makes the smaller sizes. Set `featured: true` for a full-width
 card, and keep featured projects at the top of the list.
 
+## Home screen app
+
+`public/manifest.webmanifest` and `public/icons/` let people add the site to a
+phone's home screen and open it full screen. It needs a connection: there is no
+offline cache, and `public/sw.js` only cleans up after the old Gatsby site.
+The name and description in the manifest are copies of those in
+`src/lib/site.ts`, so update both.
+
 ## Deploy
 
 Pushing to `main` type-checks, builds and deploys to GitHub Pages via
