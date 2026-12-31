@@ -35,6 +35,9 @@ const ogImage = new URL("/og.png", Astro.site).href;
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    {/* Lets people add the site to their home screen and open it like an app. iPhone uses the apple-touch-icon. */}
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <meta name="theme-color" content="#6B46C1" />
 
