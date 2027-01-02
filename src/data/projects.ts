@@ -38,19 +38,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Drum Machine",
-    description:
-      "A drum machine and arpeggiator built with Tone.js and lit-element, a base class for creating Web Components.",
-    tech: ["Tone.js", "Web Components"],
-    demo: "/drum-machine/",
-    repo: "https://github.com/a-bishop/drum-machine",
-    image: {
-      src: drumMachine,
-      alt: "Drum Machine with an eight-step grid for bass, snare and hi-hat, above tempo, swing and arpeggiator controls.",
-    },
-    featured: true,
-  },
-  {
     title: "Music Tools",
     description:
       "Browser tools for practicing and transcribing music: an interactive circle of fifths, a metronome, a tuner, and a player that slows recordings down without changing the pitch.",
@@ -60,6 +47,19 @@ export const projects: Project[] = [
     image: {
       src: musicTools,
       alt: "Two Music Tools pages: a circle of fifths set to D major, with a color for each key, and a recording's waveform looped at 60% speed.",
+    },
+    featured: true,
+  },
+  {
+    title: "Drum Machine",
+    description:
+      "A drum machine and arpeggiator built with Tone.js and lit-element, a base class for creating Web Components.",
+    tech: ["Tone.js", "Web Components"],
+    demo: "/drum-machine/",
+    repo: "https://github.com/a-bishop/drum-machine",
+    image: {
+      src: drumMachine,
+      alt: "Drum Machine with an eight-step grid for bass, snare and hi-hat, above tempo, swing and arpeggiator controls.",
     },
     featured: true,
   },
