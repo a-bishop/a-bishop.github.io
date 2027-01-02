@@ -1,8 +1,8 @@
 import type { ImageMetadata } from "astro";
-import circleOfFifths from "../assets/projects/circle-of-fifths.webp";
 import drumMachine from "../assets/projects/drum-machine.webp";
 import lyricLang from "../assets/projects/lyric-lang.webp";
 import moviesToWatch from "../assets/projects/movies-to-watch.webp";
+import musicTools from "../assets/projects/music-tools.webp";
 import outdraw from "../assets/projects/outdraw.webp";
 import podblast from "../assets/projects/podblast.webp";
 import populationStats from "../assets/projects/population-stats.webp";
@@ -51,14 +51,15 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Circle of Fifths",
-    description: "A simple, handy tool for learning the circle of fifths.",
-    tech: ["Svelte", "CSS custom properties"],
-    demo: "/svelte-circle-of-fifths/",
-    repo: "https://github.com/a-bishop/svelte-circle-of-fifths",
+    title: "Music Tools",
+    description:
+      "Browser tools for practicing and transcribing music: an interactive circle of fifths, a metronome, a tuner, and a player that slows recordings down without changing the pitch.",
+    tech: ["SvelteKit", "Web Audio API"],
+    demo: "/music-tools/",
+    repo: "https://github.com/a-bishop/music-tools",
     image: {
-      src: circleOfFifths,
-      alt: "Circle of fifths wheel set to C major, with the chords in the key highlighted and buttons above to choose another tonic.",
+      src: musicTools,
+      alt: "Two Music Tools pages: a circle of fifths set to D major, with a color for each key, and a recording's waveform looped at 60% speed.",
     },
     featured: true,
   },

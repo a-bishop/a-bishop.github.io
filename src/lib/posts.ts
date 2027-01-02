@@ -17,6 +17,7 @@ const RESERVED_SLUGS = new Set([
   "sitemap.xml",
   "drum-machine",
   "population-stats",
+  "music-tools",
   "svelte-circle-of-fifths",
 ]);
 
