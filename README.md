@@ -72,5 +72,5 @@ Pushing to `main` type-checks, builds and deploys to GitHub Pages via
 `.github/workflows/deploy.yml`.
 
 Don't add pages or posts at `/drum-machine/`, `/population-stats/` or
-`/svelte-circle-of-fifths/`. Those paths are served by the GitHub Pages sites
+`/music-tools/`. Those paths are served by the GitHub Pages sites
 of the repos with the same names.

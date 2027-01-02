@@ -10,8 +10,14 @@ export default defineConfig({
   build: { format: "directory" },
   // Keep whitespace between text and inline tags (e.g. "at <a>Treez</a>").
   compressHTML: false,
-  // Projects are at the main address now; keep old /projects links working.
-  redirects: { "/projects": "/" },
+  redirects: {
+    // Projects are at the main address now; keep old /projects links working.
+    "/projects": "/",
+    // The circle of fifths grew into the music tools app. GitHub Pages doesn't
+    // redirect a project's old address when its repository is renamed.
+    "/svelte-circle-of-fifths": "/music-tools/",
+    "/svelte-circle-of-fifths/slow-down": "/music-tools/slow-down",
+  },
   markdown: {
     shikiConfig: {
       // The "-default" variants meet WCAG AA contrast; the classic ones don't.
