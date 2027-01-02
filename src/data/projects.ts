@@ -53,7 +53,7 @@ export const projects: Project[] = [
   {
     title: "Music Tools",
     description:
-      "Browser tools for practicing and transcribing music: an interactive circle of fifths, a metronome, and a player that slows recordings down without changing the pitch.",
+      "Browser tools for practicing and transcribing music: an interactive circle of fifths, a metronome, a tuner, and a player that slows recordings down without changing the pitch.",
     tech: ["SvelteKit", "Web Audio API"],
     demo: "/music-tools/",
     repo: "https://github.com/a-bishop/music-tools",
