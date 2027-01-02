@@ -53,13 +53,13 @@ export const projects: Project[] = [
   {
     title: "Drum Machine",
     description:
-      "A drum machine and arpeggiator built with Tone.js and lit-element, a base class for creating Web Components.",
+      "A drum machine and arpeggiator with 808, 909 and LinnDrum sounds, built with Tone.js and lit-element, a base class for creating Web Components.",
     tech: ["Tone.js", "Web Components"],
     demo: "/drum-machine/",
     repo: "https://github.com/a-bishop/drum-machine",
     image: {
       src: drumMachine,
-      alt: "Drum Machine with an eight-step grid for bass, snare and hi-hat, above tempo, swing and arpeggiator controls.",
+      alt: "Drum Machine with an eight-step grid for bass, snare and hi-hat, above menus for each drum's sound and tempo, swing and arpeggiator controls.",
     },
     featured: true,
   },
